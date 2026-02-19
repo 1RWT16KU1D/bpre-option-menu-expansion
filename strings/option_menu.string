@@ -1,14 +1,23 @@
-#org @gText_ResetConsumables
-Reset Consumables
+#org @gText_PlaceHolder_1
+Placeholder 1
 
-#org @gText_SpeciesRandomizer
-Species Randomizer
+#org @gText_PlaceHolder_2
+Placeholder 2
 
-#org @gText_LearnsetRandomizer
-Learnset Randomizer
+#org @gText_PlaceHolder_3
+Placeholder 3
 
-#org @gText_AbilityRandomizer
-Ability Randomizer
+#org @gText_PlaceHolder_4
+Placeholder 4
+
+#org @gText_PlaceHolder_5
+Placeholder 5
+
+#org @gText_PlaceHolder_6
+Placeholder 6
+
+#org @gText_PlaceHolder_7
+Placeholder 7
 
 #org @gText_PickSwitchCancel_Page1
 [L_BUTTON][R_BUTTON]Page 1 [DPAD_UP_DOWN]Pick [DPAD_LEFT_RIGHT]Switch [A_BUTTON][B_BUTTON]Cancel

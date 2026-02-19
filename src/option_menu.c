@@ -56,14 +56,16 @@ enum
     MENUITEM_COUNT,
 };
 
+// Second Page
 enum
 {
-    MENUITEM_RESET_CONSUMABLES = 0,
-    MENUITEM_SPECIES_RANDOMIZER,
-    MENUITEM_LEARNSET_RANDOMIZER,
-    MENUITEM_ABILITY_RANDOMIZER,
-    MENUITEM_CANCEL_PAGE_2,
-    MENUITEM_PAGE2_COUNT,
+    MENUITEM_PLACEHOLDER_1 = 0,
+    MENUITEM_PLACEHOLDER_2,
+    MENUITEM_PLACEHOLDER_3,
+    MENUITEM_PLACEHOLDER_4,
+    MENUITEM_PLACEHOLDER_5,
+    MENUITEM_PLACEHOLDER_6,
+    MENUITEM_PLACEHOLDER_7
 };
 
 // Window Ids
@@ -81,7 +83,7 @@ struct OptionMenu
     /*0x??*/ u8 state;
     /*0x??*/ u8 loadPaletteState;
     /*0x??*/ u8 page;
-    /*0x??*/ u16 option_secondPage[MENUITEM_PAGE2_COUNT];
+    /*0x??*/ u16 option_secondPage[MENUITEM_PAGE2_COUNT_MAX];
 };
 
 extern struct OptionMenu *sOptionMenuPtr;
@@ -94,10 +96,13 @@ extern const u8 gText_Frame[];
 extern const u8 gText_OptionMenuCancel[];
 
 // Second Page
-extern const u8 gText_ResetConsumables[];
-extern const u8 gText_SpeciesRandomizer[];
-extern const u8 gText_LearnsetRandomizer[];
-extern const u8 gText_AbilityRandomizer[];
+extern const u8 gText_PlaceHolder_1[];
+extern const u8 gText_PlaceHolder_2[];
+extern const u8 gText_PlaceHolder_3[];
+extern const u8 gText_PlaceHolder_4[];
+extern const u8 gText_PlaceHolder_5[];
+extern const u8 gText_PlaceHolder_6[];
+extern const u8 gText_PlaceHolder_7[];
 
 static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
 {
@@ -110,13 +115,16 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_CANCEL]      = gText_OptionMenuCancel,
 };
 
-static const u8 *const sOptionMenuItemsNames_SecondPage[MENUITEM_PAGE2_COUNT] =
+static const u8 *const sOptionMenuItemsNames_SecondPage[MENUITEM_PAGE2_COUNT_MAX] =
 {
-    [MENUITEM_RESET_CONSUMABLES] = gText_ResetConsumables,
-    [MENUITEM_SPECIES_RANDOMIZER] = gText_SpeciesRandomizer,
-    [MENUITEM_LEARNSET_RANDOMIZER] = gText_LearnsetRandomizer,
-    [MENUITEM_ABILITY_RANDOMIZER] = gText_AbilityRandomizer,
-    [MENUITEM_CANCEL_PAGE_2] = gText_OptionMenuCancel,
+    [MENUITEM_PLACEHOLDER_1] = gText_PlaceHolder_1,
+    [MENUITEM_PLACEHOLDER_2] = gText_PlaceHolder_2,
+    [MENUITEM_PLACEHOLDER_3] = gText_PlaceHolder_3,
+    [MENUITEM_PLACEHOLDER_4] = gText_PlaceHolder_4,
+    [MENUITEM_PLACEHOLDER_5] = gText_PlaceHolder_5,
+    [MENUITEM_PLACEHOLDER_6] = gText_PlaceHolder_6,
+    [MENUITEM_PLACEHOLDER_7] = gText_PlaceHolder_7,
+
 };
 
 extern const u8 gText_TextSpeedSlow[];
@@ -167,32 +175,50 @@ static const u8 *const sButtonTypeOptions[] =
 };
 
 // Second Page
-static const u8 *const sResetConsumableOptions[] =
+static const u8 *const sPlaceHolder1_Options[] =
 {
     gText_Off,
     gText_On
 };
 
-static const u8 *const sSpeciesRandomizerOptions[] =
+static const u8 *const sPlaceHolder2_Options[] =
 {
     gText_Off,
     gText_On
 };
 
-static const u8 *const sLearnsetRandomizerOptions[] =
+static const u8 *const sPlaceHolder3_Options[] =
 {
     gText_Off,
     gText_On
 };
 
-static const u8 *const sAbilityRandomizerOptions[] =
+static const u8 *const sPlaceHolder4_Options[] =
+{
+    gText_Off,
+    gText_On
+};
+
+static const u8 *const sPlaceHolder5_Options[] =
+{
+    gText_Off,
+    gText_On
+};
+
+static const u8 *const sPlaceHolder6_Options[] =
+{
+    gText_Off,
+    gText_On
+};
+
+static const u8 *const sPlaceHolder7_Options[] =
 {
     gText_Off,
     gText_On
 };
 
 static const u16 sOptionMenuItemCounts[MENUITEM_COUNT] = {3, 2, 2, 2, 3, 10, 0};
-static const u16 sOptionMenuItemCounts_SecondPage[MENUITEM_PAGE2_COUNT] = {2, 2, 2, 2, 0};
+static const u16 sOptionMenuItemCounts_SecondPage[MENUITEM_PAGE2_COUNT_MAX] = {2, 2, 2, 2, 2, 2, 2};
 
 void CB2_OptionsMenuFromStartMenu(void)
 {
@@ -212,10 +238,13 @@ void CB2_OptionsMenuFromStartMenu(void)
     sOptionMenuPtr->option[MENUITEM_BUTTONMODE] = gSaveBlock2->optionsButtonMode;
     sOptionMenuPtr->option[MENUITEM_FRAMETYPE] = gSaveBlock2->optionsWindowFrameType;
 
-    sOptionMenuPtr->option_secondPage[MENUITEM_RESET_CONSUMABLES] = FlagGet(FLAG_RESET_CONSUMABLES);
-    sOptionMenuPtr->option_secondPage[MENUITEM_SPECIES_RANDOMIZER] = FlagGet(FLAG_SPECIES_RANDOMIZER);
-    sOptionMenuPtr->option_secondPage[MENUITEM_LEARNSET_RANDOMIZER] = FlagGet(FLAG_LEARNSET_RANDOMIZER);
-    sOptionMenuPtr->option_secondPage[MENUITEM_ABILITY_RANDOMIZER] = FlagGet(FLAG_ABILITY_RANDOMIZER);
+    sOptionMenuPtr->option_secondPage[MENUITEM_PLACEHOLDER_1] = VarGet(var1);
+    sOptionMenuPtr->option_secondPage[MENUITEM_PLACEHOLDER_2] = VarGet(var2);
+    sOptionMenuPtr->option_secondPage[MENUITEM_PLACEHOLDER_3] = VarGet(var3);
+    sOptionMenuPtr->option_secondPage[MENUITEM_PLACEHOLDER_4] = VarGet(var4);
+    sOptionMenuPtr->option_secondPage[MENUITEM_PLACEHOLDER_5] = VarGet(var5);
+    sOptionMenuPtr->option_secondPage[MENUITEM_PLACEHOLDER_6] = VarGet(var6);
+    sOptionMenuPtr->option_secondPage[MENUITEM_PLACEHOLDER_7] = VarGet(var7);
 
     for (i = 0; i < MENUITEM_COUNT - 1; i++)
     {
@@ -321,10 +350,13 @@ void CloseAndSaveOptionMenu(u8 taskId)
     gSaveBlock2->optionsWindowFrameType = sOptionMenuPtr->option[MENUITEM_FRAMETYPE];
 
     // Second Page
-    sOptionMenuPtr->option_secondPage[MENUITEM_RESET_CONSUMABLES] ? FlagSet(FLAG_RESET_CONSUMABLES) : FlagClear(FLAG_RESET_CONSUMABLES);
-    sOptionMenuPtr->option_secondPage[MENUITEM_SPECIES_RANDOMIZER] ? FlagSet(FLAG_SPECIES_RANDOMIZER) : FlagClear(FLAG_SPECIES_RANDOMIZER);
-    sOptionMenuPtr->option_secondPage[MENUITEM_LEARNSET_RANDOMIZER] ? FlagSet(FLAG_LEARNSET_RANDOMIZER) : FlagClear(FLAG_LEARNSET_RANDOMIZER);
-    sOptionMenuPtr->option_secondPage[MENUITEM_ABILITY_RANDOMIZER] ? FlagSet(FLAG_ABILITY_RANDOMIZER) : FlagClear(FLAG_ABILITY_RANDOMIZER);
+    VarSet(var1, sOptionMenuPtr->option_secondPage[MENUITEM_PLACEHOLDER_1]);
+    VarSet(var2, sOptionMenuPtr->option_secondPage[MENUITEM_PLACEHOLDER_2]);
+    VarSet(var3, sOptionMenuPtr->option_secondPage[MENUITEM_PLACEHOLDER_3]);
+    VarSet(var4, sOptionMenuPtr->option_secondPage[MENUITEM_PLACEHOLDER_4]);
+    VarSet(var5, sOptionMenuPtr->option_secondPage[MENUITEM_PLACEHOLDER_5]);
+    VarSet(var6, sOptionMenuPtr->option_secondPage[MENUITEM_PLACEHOLDER_6]);
+    VarSet(var7, sOptionMenuPtr->option_secondPage[MENUITEM_PLACEHOLDER_7]);
 
     SetPokemonCryStereo(gSaveBlock2->optionsSound);
     FREE_AND_SET_NULL(sOptionMenuPtr);
@@ -425,17 +457,26 @@ void BufferOptionMenuString(u8 selection)
     {
         switch (selection)
         {
-            case MENUITEM_RESET_CONSUMABLES:
-                AddTextPrinterParameterized3(1, 2, x, y, dst, -1, sResetConsumableOptions[sOptionMenuPtr->option_secondPage[selection]]);
+            case MENUITEM_PLACEHOLDER_1:
+                AddTextPrinterParameterized3(1, 2, x, y, dst, -1, sPlaceHolder1_Options[sOptionMenuPtr->option_secondPage[selection]]);
                 break;
-            case MENUITEM_SPECIES_RANDOMIZER:
-                AddTextPrinterParameterized3(1, 2, x, y, dst, -1, sSpeciesRandomizerOptions[sOptionMenuPtr->option_secondPage[selection]]);
+            case MENUITEM_PLACEHOLDER_2:
+                AddTextPrinterParameterized3(1, 2, x, y, dst, -1, sPlaceHolder2_Options[sOptionMenuPtr->option_secondPage[selection]]);
                 break;
-            case MENUITEM_LEARNSET_RANDOMIZER:
-                AddTextPrinterParameterized3(1, 2, x, y, dst, -1, sLearnsetRandomizerOptions[sOptionMenuPtr->option_secondPage[selection]]);
+            case MENUITEM_PLACEHOLDER_3:
+                AddTextPrinterParameterized3(1, 2, x, y, dst, -1, sPlaceHolder3_Options[sOptionMenuPtr->option_secondPage[selection]]);
                 break;
-            case MENUITEM_ABILITY_RANDOMIZER:
-                AddTextPrinterParameterized3(1, 2, x, y, dst, -1, sAbilityRandomizerOptions[sOptionMenuPtr->option_secondPage[selection]]);
+            case MENUITEM_PLACEHOLDER_4:
+                AddTextPrinterParameterized3(1, 2, x, y, dst, -1, sPlaceHolder4_Options[sOptionMenuPtr->option_secondPage[selection]]);
+                break;
+            case MENUITEM_PLACEHOLDER_5:
+                AddTextPrinterParameterized3(1, 2, x, y, dst, -1, sPlaceHolder5_Options[sOptionMenuPtr->option_secondPage[selection]]);
+                break;
+            case MENUITEM_PLACEHOLDER_6:
+                AddTextPrinterParameterized3(1, 2, x, y, dst, -1, sPlaceHolder6_Options[sOptionMenuPtr->option_secondPage[selection]]);
+                break;
+            case MENUITEM_PLACEHOLDER_7:
+                AddTextPrinterParameterized3(1, 2, x, y, dst, -1, sPlaceHolder7_Options[sOptionMenuPtr->option_secondPage[selection]]);
                 break;
             default:
                 break;
@@ -510,8 +551,8 @@ u8 OptionMenu_ProcessInput(void)
         }
         else
         {
-            if (sOptionMenuPtr->cursorPos == MENUITEM_RESET_CONSUMABLES)
-                sOptionMenuPtr->cursorPos = MENUITEM_CANCEL_PAGE_2;
+            if (sOptionMenuPtr->cursorPos == MENUITEM_PLACEHOLDER_1)
+                sOptionMenuPtr->cursorPos = MENUITEM_PLACEHOLDER_5;
             else
                 sOptionMenuPtr->cursorPos = sOptionMenuPtr->cursorPos - 1;
         }
@@ -528,8 +569,8 @@ u8 OptionMenu_ProcessInput(void)
         }
         else
         {
-            if (sOptionMenuPtr->cursorPos == MENUITEM_CANCEL_PAGE_2)
-                sOptionMenuPtr->cursorPos = MENUITEM_RESET_CONSUMABLES;
+            if (sOptionMenuPtr->cursorPos == MENUITEM_PLACEHOLDER_7)
+                sOptionMenuPtr->cursorPos = MENUITEM_PLACEHOLDER_1;
             else
                 sOptionMenuPtr->cursorPos = sOptionMenuPtr->cursorPos + 1;
         }

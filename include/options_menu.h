@@ -33,9 +33,16 @@ const struct TextWindowGraphics  __attribute__((long_call)) * GetUserFrameGraphi
 void __attribute__((long_call)) DrawWindowBorderWithStdpal3(u8 bgId, u16 tileStart, u8 palette);
 
 // New Vars
-#define FLAG_RESET_CONSUMABLES 0x927
-#define FLAG_SPECIES_RANDOMIZER 0x940
-#define FLAG_LEARNSET_RANDOMIZER 0x941
-#define FLAG_ABILITY_RANDOMIZER 0x942
+u8 g2ndPageOptionMenuCount = 7;
+#define MENUITEM_PAGE2_COUNT (g2ndPageOptionMenuCount)
+#define MENUITEM_PAGE2_COUNT_MAX 7
+
+u16 var1 = 0;
+u16 var2 = 0;
+u16 var3 = 0;
+u16 var4 = 0;
+u16 var5 = 0;
+u16 var6 = 0;
+u16 var7 = 0;
 
 #endif // GUARD_OPTIONS_MENU_H
